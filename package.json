@@ -20,19 +20,19 @@
   },
   "devDependencies": {
     "@arts/wp-plugin-tooling": "github:artkrsk/wp-plugin-tooling",
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@types/node": "^26.1.1",
     "@vitest/coverage-v8": "^5.0.0",
     "esbuild": "^0.28.2",
-    "fallow": "3.47.0",
+    "fallow": "3.50.0",
     "happy-dom": "21.0.4",
-    "knip": "6.48.0",
+    "knip": "6.49.0",
     "lefthook": "^2.1.10",
     "lenis": "^1.3.17",
     "stylelint": "^18.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.0.0",
-    "vitest": "5.1.1",
+    "vitest": "5.1.2",
     "sass": "^1.101.0"
   },
   "dependencies": {
