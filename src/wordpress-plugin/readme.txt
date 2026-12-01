@@ -4,7 +4,7 @@ Tags: elementor, sticky header, elementor header, transparent header, hide heade
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 GitHub Plugin URI: https://github.com/artkrsk/header-engine-for-elementor/
@@ -112,7 +112,7 @@ No. The script and stylesheet together weigh about 25 KB, and the engine does it
 
 == Changelog ==
 
-= 1.4.1 =
+= 1.4.1 – December 1, 2026 =
 * improved: the engine's standalone stylesheet and script, for pages built without WordPress, now leave out the Elementor and WordPress rules and the Elementor editor code.
 
 = 1.4.0 – November 27, 2026 =

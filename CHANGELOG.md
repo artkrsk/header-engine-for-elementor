@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 – December 1, 2026
+
+* improved: the engine's standalone stylesheet and script, for pages built without WordPress, now leave out the Elementor and WordPress rules and the Elementor editor code.
+
 ## 1.4.0 – November 27, 2026
 
 * added: Recolor While Sticky and Recolor in Alternate Look can now swap a Global Color for another Global Color, so the header follows a light/dark palette switch.
