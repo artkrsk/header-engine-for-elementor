@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { createHeaderApp } from '@ts/elementor/createHeaderApp'
-import type { IHeaderApp } from '@ts/interfaces'
+import { attachContainerHandler } from '@ts/elementor/containerHandler'
+import { createHeaderApp as createApp } from '@ts/elementor/createHeaderApp'
+import type { IHeaderApp, IHeaderAppArgs } from '@ts/interfaces'
 import type { TOnDestroyCallback, TOnInitCallback } from '@ts/types'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
@@ -13,6 +14,10 @@ import {
 } from '../support'
 
 const apps: IHeaderApp[] = []
+
+/** The app as the plugin's boot creates it, with the editor handler injected. */
+const createHeaderApp = (args: IHeaderAppArgs = {}) =>
+  createApp({ attachEditorHandler: attachContainerHandler, ...args })
 
 beforeEach(() => {
   setScrollBounds(5000, 800)

@@ -212,7 +212,10 @@ pre-paint seed (the seed query is element-scoped), and multi-header consumers fi
 `detail.header`. Also here: `mapPanelSettings` (pure panel→options, `isPrimary`-aware), `init`
 (editor/frontend boot split), and `containerHandler` — editor-only, and it **must** stay an
 `elementorModules.frontend.handlers.Base.extend({...})` object literal, Elementor's one forced
-non-factory pattern. `events/headerEvents.ts` is the public document CustomEvent surface.
+non-factory pattern. Only `init` imports `containerHandler`, handing `attachContainerHandler` to
+the app as `attachEditorHandler`, so the root entry bundles no editor code (packageEntries.test.ts
+guards it); an app created without it has a no-op `loadElementorEditorHandler()`.
+`events/headerEvents.ts` is the public document CustomEvent surface.
 
 ## Layout
 

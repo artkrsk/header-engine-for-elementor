@@ -2,7 +2,6 @@ import { defaultConfig } from '../constants'
 import { createHeader } from '../core/createHeader'
 import type { IHeader, IHeaderApp, IHeaderAppArgs } from '../interfaces'
 import { isIgnored, logger } from '../utils'
-import { attachContainerHandler } from './containerHandler'
 
 /**
  * De-duplicate concurrent calls onto the same in-flight promise; later arguments are ignored. A
@@ -167,10 +166,10 @@ export async function createHeaderApp(args: IHeaderAppArgs = {}): Promise<IHeade
       return true
     },
     loadElementorEditorHandler() {
-      if (editorHandlerAttached) {
+      if (editorHandlerAttached || !args.attachEditorHandler) {
         return
       }
-      attachContainerHandler(load, destroyOne)
+      args.attachEditorHandler(load, destroyOne)
       editorHandlerAttached = true
     },
     get artsHeader() {

@@ -143,6 +143,17 @@ const element = document.createElement('div'); const instance = Provider.createH
     }
   })
 
+  it('keeps the Elementor editor handler out of the root entry', async () => {
+    // The plugin's boot injects it through `attachEditorHandler`; the root entry never imports it.
+    const result = await bundle(packageName, { 'import.meta.env.DEV': 'false' })
+    const inputs = Object.keys(result.metafile.inputs)
+    expect(
+      inputs.filter((path) => /\/elementor\/(?:containerHandler|init)\.ts$/.test(path))
+    ).toEqual([])
+    const code = result.outputFiles[0]?.text ?? ''
+    expect(code.match(/elementorModules|elementorFrontend|arts_header_\w*/g) ?? []).toEqual([])
+  })
+
   it('preserves manifest and extensionful source compatibility imports', async () => {
     const result = await bundle(`${packageName}/src/ts/index.ts`)
     expect(result.outputFiles[0]?.text).toContain('createHeader')
