@@ -143,6 +143,17 @@ const element = document.createElement('div'); const instance = Provider.createH
     }
   })
 
+  it('keeps the Elementor editor handler out of the root entry', async () => {
+    // The plugin's boot injects it through `attachEditorHandler`; the root entry never imports it.
+    const result = await bundle(packageName, { 'import.meta.env.DEV': 'false' })
+    const inputs = Object.keys(result.metafile.inputs)
+    expect(
+      inputs.filter((path) => /\/elementor\/(?:containerHandler|init)\.ts$/.test(path))
+    ).toEqual([])
+    const code = result.outputFiles[0]?.text ?? ''
+    expect(code.match(/elementorModules|elementorFrontend|arts_header_\w*/g) ?? []).toEqual([])
+  })
+
   it('preserves manifest and extensionful source compatibility imports', async () => {
     const result = await bundle(`${packageName}/src/ts/index.ts`)
     expect(result.outputFiles[0]?.text).toContain('createHeader')
@@ -156,7 +167,7 @@ const element = document.createElement('div'); const instance = Provider.createH
     )
   })
 
-  it('keeps Elementor, WPML and WooCommerce classes out of the package stylesheet', () => {
+  it('keeps Elementor, WPML, WooCommerce and WordPress names out of the package stylesheet', () => {
     // Compiled as scripts/build-library.mjs compiles styles.css; those rules belong in elementor.scss.
     const { css } = compile(join(root, 'src/styles/index.scss'), {
       loadPaths: [join(root, 'node_modules')],
@@ -165,5 +176,17 @@ const element = document.createElement('div'); const instance = Provider.createH
     const platformClass =
       /\.(?:elementor|e-con|e-div-block|wpml|woocommerce|widget_shopping_cart|mini-cart)[\w-]*/g
     expect(css.match(platformClass) ?? []).toEqual([])
+    expect(css.match(/admin-bar|--wp-admin--|customize-partial-refreshing/g) ?? []).toEqual([])
+  })
+
+  it('keeps the WordPress rules in the plugin stylesheet', () => {
+    // _modes.scss gates them behind a flag elementor.scss turns on; this catches a dropped flag.
+    const { css } = compile(join(root, 'src/styles/elementor.scss'), {
+      loadPaths: [join(root, 'node_modules')],
+      style: 'compressed'
+    })
+    for (const name of ['body.admin-bar', '--wp-admin--', '.customize-partial-refreshing']) {
+      expect(css).toContain(name)
+    }
   })
 })

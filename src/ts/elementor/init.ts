@@ -1,11 +1,12 @@
 import { elementorEditorLoaded, logger } from '../utils'
+import { attachContainerHandler } from './containerHandler'
 import { createHeaderApp } from './createHeaderApp'
 
 export const init = (): void => {
   const elementorLoaded = elementorEditorLoaded()
   const isElementorEditor = !!window.artsHeaderOptions?.isElementorEditor
 
-  createHeaderApp({ autoInit: false })
+  createHeaderApp({ autoInit: false, attachEditorHandler: attachContainerHandler })
     .then(async (instance) => {
       window.artsHeaderForElementor = instance
 

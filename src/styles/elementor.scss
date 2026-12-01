@@ -2,9 +2,10 @@
 // exists on an Elementor page: the value aliases onto Elementor's container variables, the
 // container parts the bar transition reaches, the widget click-through boundaries and the editor
 // exemption. The split keeps the bundle's cascade as it was: nothing here loses on order to a
-// rule it used to beat.
+// rule it used to beat. The WordPress rules (admin bar, Customizer) are switched on in _modes.scss
+// rather than written here, because they sit between engine rules that tie them on specificity.
 
-@use 'index';
+@use 'index' with ($wordpress: true);
 @use 'modes';
 
 // Elementor's generated native variables are unlayered. This compatibility boundary must be
