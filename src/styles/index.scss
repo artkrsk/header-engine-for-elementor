@@ -16,6 +16,9 @@
 
 @use 'tokens';
 @use 'values';
+
+// Lets elementor.scss configure the flag; a forward has to load the module before the use does.
+@forward 'modes' show $wordpress;
 @use 'modes';
 @use 'reveal';
 @use 'logo';

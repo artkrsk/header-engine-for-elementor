@@ -1,5 +1,11 @@
 @use 'tokens';
 
+// The rules only a WordPress page can match (admin bar, Customizer): off in the package's neutral
+// sheet, turned on by elementor.scss. They are gated here instead of moved there because their
+// place in the layer decides who wins: the Customizer rule ties the mode rules below on
+// specificity and loses their `position` on order; written after them, it would win.
+$wordpress: false !default;
+
 // The bar surface transition; elementor.scss applies it to Elementor's container parts too.
 @mixin bar-transition {
   transition-property: background, box-shadow, border-color, border-width, border-radius, opacity, padding;
@@ -20,17 +26,21 @@
     // — the media block below is the one place that happens.
     --arts-header-top-pinned: var(--arts-header-top, 0px);
 
-    &.customize-partial-refreshing {
-      position: relative;
-      z-index: 500;
+    @if $wordpress {
+      &.customize-partial-refreshing {
+        position: relative;
+        z-index: 500;
+      }
     }
   }
 
   // The bar's allowance in DOCUMENT space — it mirrors the `<html>` margin-top bump WP core
   // applies, so it is correct at every viewport and scroll position for document-anchored modes.
-  body.admin-bar {
-    .arts-header {
-      --arts-header-top: var(--wp-admin--admin-bar--height, 0px);
+  @if $wordpress {
+    body.admin-bar {
+      .arts-header {
+        --arts-header-top: var(--wp-admin--admin-bar--height, 0px);
+      }
     }
   }
 
@@ -121,15 +131,17 @@
   // its height — by the time anything pins, the bar has scrolled off. An un-stuck overlay bar
   // rides the SAME document position as the bar instead, which puts the hand-off to pinned exactly
   // where the bar clears: the seamless absolute→fixed crossover hero-bottom uses below.
-  @media screen and (width <= 600px) {
-    body.admin-bar {
-      .arts-header {
-        --arts-header-top-pinned: 0px;
-      }
+  @if $wordpress {
+    @media screen and (width <= 600px) {
+      body.admin-bar {
+        .arts-header {
+          --arts-header-top-pinned: 0px;
+        }
 
-      .arts-header:has(> .arts-header__bar_fixed):not(.arts-header_sticky) {
-        position: absolute;
-        top: calc(var(--arts-header-top, 0px) + var(--arts-header-pin-offset, 0px));
+        .arts-header:has(> .arts-header__bar_fixed):not(.arts-header_sticky) {
+          position: absolute;
+          top: calc(var(--arts-header-top, 0px) + var(--arts-header-pin-offset, 0px));
+        }
       }
     }
   }

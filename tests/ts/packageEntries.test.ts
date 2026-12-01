@@ -156,7 +156,7 @@ const element = document.createElement('div'); const instance = Provider.createH
     )
   })
 
-  it('keeps Elementor, WPML and WooCommerce classes out of the package stylesheet', () => {
+  it('keeps Elementor, WPML, WooCommerce and WordPress names out of the package stylesheet', () => {
     // Compiled as scripts/build-library.mjs compiles styles.css; those rules belong in elementor.scss.
     const { css } = compile(join(root, 'src/styles/index.scss'), {
       loadPaths: [join(root, 'node_modules')],
@@ -165,5 +165,17 @@ const element = document.createElement('div'); const instance = Provider.createH
     const platformClass =
       /\.(?:elementor|e-con|e-div-block|wpml|woocommerce|widget_shopping_cart|mini-cart)[\w-]*/g
     expect(css.match(platformClass) ?? []).toEqual([])
+    expect(css.match(/admin-bar|--wp-admin--|customize-partial-refreshing/g) ?? []).toEqual([])
+  })
+
+  it('keeps the WordPress rules in the plugin stylesheet', () => {
+    // _modes.scss gates them behind a flag elementor.scss turns on; this catches a dropped flag.
+    const { css } = compile(join(root, 'src/styles/elementor.scss'), {
+      loadPaths: [join(root, 'node_modules')],
+      style: 'compressed'
+    })
+    for (const name of ['body.admin-bar', '--wp-admin--', '.customize-partial-refreshing']) {
+      expect(css).toContain(name)
+    }
   })
 })

@@ -222,8 +222,11 @@ src/ts/            boot.ts + index.ts; core/ events/ options/ sticky/ heightObse
 src/styles/        the `arts-header` cascade layer: index + _tokens (contract file), _modes,
                    _reveal, _logo, _interaction. index is the engine alone (the package's
                    styles.css); elementor.scss (`@use 'index'` + Elementor/WPML/cart rules, the
-                   editor exemption) is the plugin bundle entry. packageEntries.test.ts fails if
-                   an Elementor class reaches index's output
+                   editor exemption) is the plugin bundle entry. The WordPress rules (admin bar,
+                   Customizer) stay in _modes behind `$wordpress`, which elementor.scss turns on:
+                   their place in the layer decides ties. packageEntries.test.ts fails if an
+                   Elementor class or a WordPress name reaches index's output, or the WordPress
+                   rules leave elementor.scss's
 src/php/           Plugin (singleton bootstrap, wired on after_setup_theme behind the
                    `arts_header/enabled` filter) +
                    Elementor/{Assets, Markup, Controls, Backend, DualLogoWidget,
