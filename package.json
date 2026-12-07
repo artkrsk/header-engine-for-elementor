@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "types": "./dist/types/index.d.ts",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=24"
   },
@@ -20,13 +20,13 @@
   },
   "devDependencies": {
     "@arts/wp-plugin-tooling": "github:artkrsk/wp-plugin-tooling",
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@types/node": "^26.1.1",
     "@vitest/coverage-v8": "^5.0.0",
     "esbuild": "^0.28.2",
-    "fallow": "3.50.0",
+    "fallow": "3.53.0",
     "happy-dom": "21.0.4",
-    "knip": "6.49.0",
+    "knip": "6.52.0",
     "lefthook": "^2.1.10",
     "lenis": "^1.3.17",
     "stylelint": "^18.0.0",
