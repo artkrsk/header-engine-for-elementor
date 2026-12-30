@@ -7,3 +7,7 @@ allowBuilds:
   lefthook: false
 minimumReleaseAgeExclude:
   - '@artemsemkin/elementor-types@2.0.0'
+overrides:
+  # archiver still asks for readdir-glob 3, whose minimatch 10 has open advisories;
+  # readdir-glob 4 is the same code on minimatch 11. Can go once archiver picks that version up.
+  'readdir-glob@3>minimatch': ^11.0.8
