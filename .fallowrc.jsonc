@@ -17,7 +17,7 @@
   // Pure module-scope helpers are exported as the unit-test surface while also being used inside
   // their own module — see the convention in CLAUDE.md.
   "ignoreExportsUsedInFile": true,
-  "duplicates": {
+  "duplication": {
     // Hide pair-only clones; focus on widespread copy-paste worth refactoring.
     "minOccurrences": 3
   },
@@ -29,6 +29,6 @@
   "rules": {
     // Structurally inapplicable: the package is private, never installed with --prod, and declares
     // zero runtime dependencies.
-    "dev-dependencies-in-production": "off"
+    "dev-dependency-in-production": "off"
   }
 }
